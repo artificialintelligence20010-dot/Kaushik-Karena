@@ -1,0 +1,314 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #0F1012;
+  --color-obsidian-soft: #15171B;
+  --color-graphite: #1A1D22;
+  --color-graphite-elevated: #21252C;
+  --color-champagne: #E8D590;
+  --color-gold: #D4B45E;
+  --color-gold-deep: #A68232;
+  --color-alabaster: #ECE8DF;
+  --color-stone: #A59F93;
+}
+
+@layer base {
+  html {
+    background-color: #0F1012;
+    color: #ECE8DF;
+    font-family: var(--font-sans);
+    letter-spacing: 0.01em;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+}
+
+/* ============================================================================
+   BESPOKE CSS ANIMATIONS & GPU-COMPOSITED MOTION ARCHITECTURE
+   ============================================================================ */
+
+/* Masked editorial text line entrance */
+@keyframes kbkLineReveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 108%, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Soft fade-rise settle */
+@keyframes kbkFadeRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Architectural gold hairline drawing */
+@keyframes kbkLineDraw {
+  0% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+/* Editorial portrait curtain unmask */
+@keyframes kbkPortraitReveal {
+  0% {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+    transform: scale(1.07);
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0 0% 0);
+    transform: scale(1);
+  }
+}
+
+/* Subtle metallic sheen sweep across primary gold buttons */
+@keyframes kbkMetallicSheen {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-22deg);
+  }
+}
+
+/* Subtle ambient orbital rotation for decorative architectural compass */
+@keyframes kbkSlowSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.kbk-line-reveal {
+  display: inline-block;
+  animation: kbkLineReveal 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.kbk-fade-rise {
+  animation: kbkFadeRise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.kbk-line-draw {
+  transform-origin: left center;
+  animation: kbkLineDraw 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.kbk-portrait-reveal {
+  animation: kbkPortraitReveal 1.15s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
+}
+
+/* Scroll-triggered reveal state machine (controlled by JS IntersectionObserver) */
+.kbk-reveal {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition:
+    opacity 0.78s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.78s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.kbk-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.kbk-reveal-scale {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0) scale(0.975);
+  transition:
+    opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.kbk-reveal-scale.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Metallic Gold Primary Button */
+.kbk-gold-btn {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(110deg, #E7D28B 0%, #CFA84B 52%, #B58D35 100%);
+  color: #111215;
+  transition:
+    transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.2s ease;
+}
+
+.kbk-gold-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 252, 235, 0.45) 50%,
+    transparent 100%
+  );
+  transform: translateX(-160%) skewX(-22deg);
+  pointer-events: none;
+}
+
+.kbk-gold-btn:hover::after {
+  animation: kbkMetallicSheen 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.kbk-gold-btn:hover {
+  box-shadow: 0 10px 30px -10px rgba(212, 180, 94, 0.45);
+  filter: brightness(1.04);
+}
+
+.kbk-gold-btn:active {
+  transform: scale(0.985);
+}
+
+/* Pointer-Tracked Spotlight Card (JS updates --mouse-x and --mouse-y) */
+.kbk-spotlight-card {
+  position: relative;
+  overflow: hidden;
+  background-color: #15171B;
+  border: 1px solid rgba(232, 213, 144, 0.14);
+  transition:
+    border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.25s ease;
+}
+
+.kbk-spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    420px circle at var(--mouse-x, -200px) var(--mouse-y, -200px),
+    rgba(232, 213, 144, 0.11),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.kbk-spotlight-card:hover {
+  border-color: rgba(232, 213, 144, 0.34);
+  background-color: #191C22;
+}
+
+.kbk-spotlight-card:hover::before {
+  opacity: 1;
+}
+
+/* Animated editorial nav underline */
+.kbk-nav-link {
+  position: relative;
+}
+
+.kbk-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, #E8D590, #B58D35);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.kbk-nav-link:hover::after,
+.kbk-nav-link[data-active="true"]::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Smooth CSS Grid Accordion */
+.kbk-accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.kbk-accordion-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.kbk-accordion-inner {
+  overflow: hidden;
+}
+
+/* Custom subtle gold scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0F1012;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2A2D35;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #B58D35;
+}
+
+/* Reduced Motion Accessibility Compliance */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .kbk-line-reveal,
+  .kbk-fade-rise,
+  .kbk-line-draw,
+  .kbk-portrait-reveal {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+
+  .kbk-reveal,
+  .kbk-reveal-scale {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .kbk-gold-btn::after {
+    animation: none !important;
+  }
+}
