@@ -30,6 +30,8 @@ export interface TechPlatform {
   capabilities: string[];
 }
 
+const BASE = import.meta.env.BASE_URL;
+
 export const FIRM_CONTACT = {
   firmName: 'KbK & Consultants',
   principalName: 'Kaushik Karena',
@@ -42,10 +44,9 @@ export const FIRM_CONTACT = {
   emailHref: 'mailto:kaushikkarena2956@gmail.com',
   linkedinDisplay: 'linkedin.com/in/kaushik-karena-7a5313349',
   linkedinUrl: 'https://www.linkedin.com/in/kaushik-karena-7a5313349',
-  profilePdfUrl:
-    '/assets/aistudio/Institutional-Grade-Financial-Expertise-Powered-by-AI-Automation-Rooted-in-CA-Discipline_2985bc2a.pdf',
-  portraitUrl: '/assets/kaushik-portrait.jpg',
-  facetTextureUrl: '/assets/obsidian-gold-facet.jpg',
+  profilePdfUrl: `${BASE}assets/aistudio/Institutional-Grade-Financial-Expertise-Powered-by-AI-Automation-Rooted-in-CA-Discipline_2985bc2a.pdf`,
+  portraitUrl: `${BASE}assets/kaushik-portrait.jpg`,
+  facetTextureUrl: `${BASE}assets/obsidian-gold-facet.jpg`,
 };
 
 export const PROOF_METRICS = [

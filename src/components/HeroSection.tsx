@@ -74,8 +74,8 @@ export function HeroSection({ onBookConsultation }: HeroSectionProps) {
       />
 
       <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-10">
-        {/* Main 2-Column Split Grid — balanced height via items-stretch */}
-        <div className="grid grid-cols-1 items-stretch gap-12 lg:grid-cols-12 lg:gap-12">
+        {/* Main 2-Column Split Grid — balanced editorial alignment */}
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Editorial Proposition Column */}
           <div className="flex flex-col justify-center lg:col-span-7">
             {/* Unboxed Editorial Kicker (Zero-Pill Discipline) */}
@@ -174,17 +174,17 @@ export function HeroSection({ onBookConsultation }: HeroSectionProps) {
             </div>
           </div>
 
-          {/* Right Studio Portrait Column — Balanced full-height editorial frame */}
-          <div className="lg:col-span-5">
-            <div className="relative h-full min-h-[430px] overflow-hidden rounded-sm border border-[#E8D590]/20 bg-[#15171B] lg:min-h-[540px]">
+          {/* Right Studio Portrait Column — Compact, well-proportioned executive portrait */}
+          <div className="flex justify-center lg:col-span-5 lg:justify-end">
+            <div className="relative aspect-[3/4] w-full max-w-[280px] overflow-hidden rounded-sm border border-[#E8D590]/20 bg-[#15171B] sm:max-w-[310px] lg:max-w-[340px]">
               {/* Subtle corner architectural crosshairs */}
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute top-3 left-3 z-20 h-4 w-4 border-t border-l border-[#E8D590]/55"
+                className="pointer-events-none absolute top-3 left-3 z-20 h-3.5 w-3.5 border-t border-l border-[#E8D590]/55"
               />
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute right-3 bottom-3 z-20 h-4 w-4 border-r border-b border-[#E8D590]/55"
+                className="pointer-events-none absolute right-3 bottom-3 z-20 h-3.5 w-3.5 border-r border-b border-[#E8D590]/55"
               />
 
               {!imgFailed ? (
@@ -206,8 +206,8 @@ export function HeroSection({ onBookConsultation }: HeroSectionProps) {
               )}
 
               {/* Measured bottom contrast scrim for portrait caption */}
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-[#0F1012]/95 via-[#0F1012]/55 to-transparent px-6 pt-20 pb-5">
-                <p className="font-editorial text-xl font-medium text-[#ECE8DF]">
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-[#0F1012]/95 via-[#0F1012]/55 to-transparent px-5 pt-16 pb-4">
+                <p className="font-editorial text-lg font-medium text-[#ECE8DF]">
                   {FIRM_CONTACT.principalName}
                 </p>
                 <p className="mt-0.5 text-xs text-[#D4B45E]">
